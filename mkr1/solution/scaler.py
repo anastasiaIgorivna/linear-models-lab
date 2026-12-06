@@ -45,9 +45,12 @@ def scale_amount(ing, k):
 
 
 def _fmt_original(ing):
-    if ing["amount"] is None:
-        return ing["unit"]
-    return f"{fmt_number(round(ing['amount'], 2))} {ing['unit']}"
+    a, unit = ing["amount"], ing["unit"]
+    if a is None:
+        return unit
+    if unit in ("шт", "ч.л.", "ст.л.", "склянка") and abs(a - round(a)) > 1e-9:
+        return f"{fmt_fraction(a)} {unit}"  # 0.25 -> «¼», а не «0,2»
+    return f"{fmt_number(round(a, 2))} {unit}"
 
 
 def scale_recipe(recipe, coef: Coefficients):
@@ -80,7 +83,8 @@ def render_markdown(recipe, src: Pan, dst: Pan, coef: Coefficients, warnings, me
         L.append("|---|---|---|")
         for ing in s["ingredients"]:
             mark = " ⚠️" if ing.get("verified") is False else ""
-            note = f" _({ing['note']})_" if ing.get("note") else ""
+            n = ing.get("note") or ""
+            note = f" _({n})_" if n and n.lower() not in ing["name"].lower() else ""
             L.append(f"| {ing['name']}{note}{mark} | {_fmt_original(ing)} | **{ing['scaled']}** |")
     L += ["", "## Зверніть увагу", ""]
     tips = list(dict.fromkeys(warnings))  # без дублікатів

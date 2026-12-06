@@ -5,7 +5,7 @@ LLM розбирає рецепт (текст або фото) у структу
 
 ## Запуск у Google Colab (найпростіше)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ВАШ_ЛОГІН/ВАШ_РЕПО/blob/main/mkr1/solution/cake_scaler.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/anastasiaIgorivna/linear-models-lab/blob/main/mkr1/solution/cake_scaler.ipynb)
 
 1. Відкрийте `cake_scaler.ipynb` за кнопкою вище.
 2. Ключ Gemini додайте в 🔑 **Secrets** під назвою `LLM_API_KEY` (без ключа рішення працює в режимі без AI).
